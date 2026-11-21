@@ -1,95 +1,101 @@
 # ChurchReport
 
-**A web application for managing Sunday church services, attendance, and reports.**
+**A web application that helps a church community plan Sunday services, track attendance and produce printable reports.**
 
-ChurchReport is a web application designed to help a church community organize its weekly service information, manage members and visitors, track attendance, and generate printable service reports.
+ChurchReport replaces paper lists and spreadsheets with one place where a church team can write the weekly service report, keep its list of members and visitors up to date, record who attended in person or online, and turn all of it into statistics and PDF reports.
+
+![ChurchReport dashboard](docs/screenshots/dashboard.png)
+
+> Screenshots use fictitious demo data.
 
 ## Features
 
-The application is currently under development.
+- **Secure sign-in** – email and password authentication with Appwrite; every page except the login is protected.
+- **Dashboard** – last service at a glance, member count, average attendance against a target, and an attendance trend chart for the latest services.
+- **Sunday Report** – record the date, preacher, sermon title and key points with a rich-text editor, then mark each person as present in person or online.
+- **Members & Visitors** – add, edit, search and filter people; see each person's attendance rate and regularity level (Faithful, Regular, Occasional, Rare, Never present) for a chosen period; export the list as PDF or CSV.
+- **Statistics** – choose a period (last 3 or 6 months, quarter, semester, year or a custom range) to see services held, total and average attendance, in-person vs. online split, and members vs. visitors.
+- **Print Report** – preview a service report and download or print it as a formatted PDF.
 
-- **Dashboard:** Quick access to the main features.
-- **Sunday Reports:** Prepare service reports with the preacher's name, sermon title, and key points.
-- **Members & Visitors:** Organize community records and track attendance.
-- **Statistics:** Review attendance trends over time.
-- **Print Reports:** Preview and print Sunday service reports.
+| Statistics | Members & Visitors |
+| --- | --- |
+| ![Statistics page](docs/screenshots/statistics.png) | ![Members page](docs/screenshots/members.png) |
 
 ## Tech Stack
 
-- **React** — User interface
-- **Vite** — Development server and build tool
-- **Tailwind CSS v4** — Styling
-- **React Router** — Client-side navigation
-- **Lucide React** — Icons
-- **Appwrite** — Planned authentication and database integration
+| Area | Technology |
+| --- | --- |
+| Front end | React 19, React Router 7 |
+| Build tool | Vite |
+| Styling | Tailwind CSS v4, Lucide icons |
+| Back end | Appwrite (authentication and database) |
+| Charts | Recharts |
+| Rich text | TipTap, sanitised with DOMPurify |
+| PDF export | jsPDF, jspdf-autotable (loaded on demand) |
+| Code quality | oxlint |
+| Hosting | Vercel |
 
 ## Getting Started
 
 ### Prerequisites
 
-Make sure you have Node.js and npm installed.
+- Node.js 20 or newer
+- pnpm (or npm)
+- An [Appwrite](https://appwrite.io) project with a database containing three tables: `members`, `services` and `attendance`
 
 ### Installation
 
-1. Clone the repository:
+```bash
+git clone https://github.com/Deograce-Dongho/ChurchReport.git
+cd ChurchReport
+pnpm install
+```
 
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/church-report.git
-   ```
+Create a `.env` file in the project root:
 
-2. Navigate to the project directory:
+```env
+VITE_APPWRITE_ENDPOINT=https://<region>.cloud.appwrite.io/v1
+VITE_APPWRITE_PROJECT_ID=<project id>
+VITE_APPWRITE_DATABASE_ID=<database id>
+VITE_APPWRITE_MEMBERS_TABLE_ID=<members table id>
+VITE_APPWRITE_SERVICES_TABLE_ID=<services table id>
+VITE_APPWRITE_ATTENDANCE_TABLE_ID=<attendance table id>
+```
 
-   ```bash
-   cd church-report
-   ```
+Then start the development server:
 
-3. Install the dependencies:
+```bash
+pnpm dev
+```
 
-   ```bash
-   npm install
-   ```
+### Test data (optional)
 
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open the local URL displayed in your terminal.
+`scripts/seed-members.mjs` creates or removes test people in the members table. The instructions are at the top of the script. It needs a server API key, which must never be committed or given a `VITE_` prefix.
 
 ## Project Structure
 
 ```text
-church-report/
-├── public/
-├── src/
-│   ├── components/
-│   ├── layouts/
-│   ├── pages/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-├── index.html
-├── package.json
-└── vite.config.js
+src/
+├── components/   Reusable UI (sidebar, charts, rich-text editor, pickers)
+├── layouts/      Dashboard layout with navigation
+├── lib/          Appwrite client, data services, auth context, periods
+│   └── pdf/      PDF generation for reports, members and statistics
+├── pages/        Login, Dashboard, Sunday Report, Members, Statistics, Print Report
+├── App.jsx       Routes
+└── main.jsx      Entry point
 ```
 
-## Current Status
+## Roadmap
 
-The initial React interface and navigation are being developed. The five main pages have been designed, and their initial components are being implemented.
+- Role-based access (for example administrator and secretary)
+- Automated tests
+- Multilingual interface (English, French, German)
 
-Authentication, database operations, attendance calculations, and complete report generation will be implemented in subsequent development stages.
+## Author
 
-## Future Improvements
-
-- Secure user authentication and access control
-- Cloud-based data storage
-- Member and visitor management
-- Attendance tracking for in-person and online services
-- Quarterly and semester attendance statistics
-- Printable reports and PDF export
-- Form validation and automated testing
+Developed by **Deogrâce Dongho**, Applied Computer Science student at Hochschule Mainz.
+GitHub: [@Deograce-Dongho](https://github.com/Deograce-Dongho)
 
 ## License
 
-The project is currently a personal learning and development project. A license will be added once the distribution terms have been decided.
+This is a personal project. A license will be added once the distribution terms have been decided.
